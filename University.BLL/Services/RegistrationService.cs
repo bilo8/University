@@ -20,6 +20,26 @@ public class RegistrationService : IRegistrationService
         _mapper = mapper;
     }
 
+    public async Task<ApiResponse> GetAllAsync()
+    {
+        var registrations = await _registrationRepository.GetAllAsync();
+
+        if (registrations.Count == 0)
+        {
+            return new ApiResponse(
+                null,
+                "No registrations found.",
+                ApiResponseCode.NoContent);
+        }
+
+        var registrationDtos =
+            _mapper.Map<List<RegistrationDto>>(registrations);
+
+        return new ApiResponse(
+            registrationDtos,
+            "Registrations retrieved successfully.");
+    }
+
     public async Task<ApiResponse> GetByIdAsync(int registrationId)
     {
         var registration =
@@ -86,7 +106,7 @@ public class RegistrationService : IRegistrationService
             return new ApiResponse(
                 null,
                 "The student is already registered for this course in this semester.",
-                ApiResponseCode.BadRequest);
+                ApiResponseCode.Conflict);
         }
 
         var registration = _mapper.Map<Registration>(registrationDto);
@@ -120,6 +140,6 @@ public class RegistrationService : IRegistrationService
         return new ApiResponse(
             null,
             "Registration cancelled successfully.",
-            ApiResponseCode.NoContent);
+            ApiResponseCode.Success);
     }
 }

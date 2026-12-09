@@ -4,6 +4,7 @@ namespace University.DAL.Repositories;
 
 public interface IRegistrationRepository
 {
+    Task<IReadOnlyList<Registration>> GetAllAsync();
     Task<Registration?> GetByIdAsync(int registrationId);
 
     Task<IReadOnlyList<Registration>> GetByStudentAsync(

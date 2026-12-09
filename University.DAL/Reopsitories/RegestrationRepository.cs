@@ -13,6 +13,13 @@ public class RegistrationRepository : IRegistrationRepository
         _context = context;
     }
 
+    public async Task<IReadOnlyList<Registration>> GetAllAsync()
+    {
+        return await _context.Registrations
+            .AsNoTracking()
+            .ToListAsync();
+    }
+
     public async Task<Registration?> GetByIdAsync(int registrationId)
     {
         return await _context.Registrations

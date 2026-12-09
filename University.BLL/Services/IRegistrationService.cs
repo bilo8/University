@@ -5,6 +5,7 @@ namespace University.BLL.Interfaces;
 
 public interface IRegistrationService
 {
+    Task<ApiResponse> GetAllAsync();
     Task<ApiResponse> GetByIdAsync(int registrationId);
 
     Task<ApiResponse> GetByStudentAsync(
