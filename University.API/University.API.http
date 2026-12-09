@@ -1,0 +1,11 @@
+@University.API_HostAddress = http://localhost:5283
+
+GET {{University.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{University.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
