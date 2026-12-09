@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace University.DAL.Entities;
+namespace University.DAL.Models;
 
 public class Semester
 {
