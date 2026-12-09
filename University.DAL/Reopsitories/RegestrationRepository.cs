@@ -16,7 +16,6 @@ public class RegistrationRepository : IRegistrationRepository
     public async Task<Registration?> GetByIdAsync(int registrationId)
     {
         return await _context.Registrations
-            .AsNoTracking()
             .FirstOrDefaultAsync(r => r.RegistrationId == registrationId);
     }
 
