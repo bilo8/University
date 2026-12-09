@@ -1,1 +1,5 @@
-<Solution />
+<Solution>
+  <Project Path="University.API/University.API.csproj" />
+  <Project Path="University.BLL/University.BLL.csproj" />
+  <Project Path="University.DAL/University.DAL.csproj" />
+</Solution>
